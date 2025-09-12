@@ -1,11 +1,36 @@
 :host {
     display: flex;
+    width: 80%;
+    margin: 0 auto;
     justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+    padding-top: 2rem;
 
+    color: #fff;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    
+    .logo {
+        span {
+            font-size: 1.6rem;
+        }
+    }
 
     .menu {
         display: flex;
         flex-direction: row;
-        gap: 10px;
+        gap: 20px; /* Aumentando el espaciado entre iconos */
+        justify-content: center;
+        align-items: center;
+
+        i {
+            height: auto;
+            font-size: 1.3rem; /* Aumentando el tamaño del icono */
+            cursor: pointer;
+        }
     }
 }

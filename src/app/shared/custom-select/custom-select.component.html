@@ -1,0 +1,20 @@
+<div class="custom-select-container" #selectContainer>
+  <div class="select-header" (click)="toggleDropdown()">
+    <span class="selected-text">{{ selectedOption?.label || placeholder }}</span>
+    <i class="fas fa-chevron-down" [class.open]="isOpen"></i>
+  </div>
+  <div 
+    class="options-container" 
+    #optionsContainer
+    [class.open]="isOpen"
+    [class.dropdown-up]="dropdownDirection === 'up'"
+    [class.dropdown-down]="dropdownDirection === 'down'">
+    <div 
+      *ngFor="let option of options" 
+      class="option-item" 
+      [class.selected]="selectedOption?.value === option.value"
+      (click)="selectOption(option)">
+      {{ option.label }}
+    </div>
+  </div>
+</div>

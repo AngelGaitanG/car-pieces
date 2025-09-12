@@ -1,6 +1,27 @@
-<div class="home-container">
-    <div class="content">
-        <h1>Bienvenido a Auto Parts</h1>
-        <p>Encuentra las mejores piezas para tu vehículo</p>
+<div class="home-container" [class.products-visible]="showProducts">
+    <section class="above-the-fold">
+        
+        <div class="carrousel">
+            @if (carrouselItems.length > 0) {
+                <div class="carrousel-item">
+                    <h1>{{activeCarrouselItem.text}}</h1>
+                    <div class="carrousel-hero">
+                        <img [src]="activeCarrouselItem.image" alt="">
+                    </div>
+                </div>
+            }
+        </div>
+        <app-filters (searchClicked)="onSearch()"></app-filters>
+        <div class="green-neon"></div>
+    </section>
+    
+    @if (showProducts) {
+        <section class="products-section">
+            <app-products></app-products>
+        </section>
+    }
+    
+    <div class="offerts">
+
     </div>
 </div>

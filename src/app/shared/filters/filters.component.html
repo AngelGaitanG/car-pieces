@@ -1,1 +1,8 @@
-<p>filters works!</p>
+<div class="filter-container">
+    <app-custom-select [options]="year" placeholder="Año"></app-custom-select>
+    <app-custom-select [options]="categories" placeholder="Categorias"></app-custom-select>
+    <app-custom-select [options]="make" placeholder="Marca"></app-custom-select>
+    <app-custom-select [options]="model" placeholder="Modelo"></app-custom-select>
+    <app-custom-select [options]="engine" placeholder="Motor"></app-custom-select>
+    <button (click)="onSearchClick()">SEARCH</button>
+</div>
