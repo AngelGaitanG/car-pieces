@@ -12,7 +12,7 @@ import { ProductsComponent } from '../products/products.component';
 })
 export class HomeComponent {
 
-  showProducts: boolean = false;
+  showProducts: boolean = true;
 
   carrouselItems = [
     {
