@@ -1,21 +1,4 @@
 <div class="products-container">
-  <div class="products-header">
-    <h2>Repuestos para Automóviles</h2>
-    <p class="products-count">{{filteredProducts.length}} productos encontrados</p>
-  </div>
-
-  <div class="products-controls">
-    <div class="sort-controls">
-      <label>Ordenar por:</label>
-      <select (change)="sortProducts($event)">
-        <option value="name">Nombre</option>
-        <option value="price">Precio</option>
-        <option value="rating">Calificación</option>
-        <option value="brand">Marca</option>
-      </select>
-    </div>
-  </div>
-
   <div class="products-grid">
     <div *ngFor="let product of filteredProducts; trackBy: trackByProductId" class="product-card" [class.out-of-stock]="!product.inStock">
       <div class="product-image">
@@ -33,15 +16,7 @@
         <h3 class="product-name">{{product.name}}</h3>
         <div class="product-brand">{{product.brand}}</div>
         
-        <div class="product-rating">
-          <i *ngFor="let star of getStars(product.rating); let i = index" class="fas fa-star" 
-             [class.full]="star === 'full'"
-             [class.half]="star === 'half'"
-             [class.empty]="star === 'empty'"></i>
-          <span class="rating-value">({{product.rating}})</span>
-        </div>
-        
-        <div class="product-description">{{product.description}}</div>
+
         
         <div class="product-price">
           <span *ngIf="product.originalPrice && product.originalPrice > product.price" class="original-price">${{product.originalPrice.toFixed(2)}}</span>

@@ -24,95 +24,73 @@ export class ProductsComponent {
   products: Product[] = [
     {
       id: 1,
-      name: 'Pastillas de Freno Delanteras Premium',
+      name: 'Batería 12V 70Ah Premium',
+      price: 159.99,
+      originalPrice: 189.99,
+      image: 'assets/products/bateria.png',
+      category: 'Eléctrico',
+      brand: 'Bosch',
+      rating: 4.7,
+      inStock: true,
+      description: 'Batería de arranque de larga duración'
+    },
+    {
+      id: 2,
+      name: 'Pastillas de Freno Delanteras',
       price: 89.99,
       originalPrice: 120.00,
-      image: 'assets/images/products/brake-pads.jpg',
+      image: 'assets/products/frenos.png',
       category: 'Frenos',
       brand: 'Brembo',
       rating: 4.8,
       inStock: true,
-      description: 'Pastillas de freno de alta calidad para máximo rendimiento'
-    },
-    {
-      id: 2,
-      name: 'Filtro de Aceite Universal',
-      price: 24.99,
-      image: 'assets/images/products/oil-filter.jpg',
-      category: 'Motor',
-      brand: 'Mann Filter',
-      rating: 4.6,
-      inStock: true,
-      description: 'Filtro de aceite de alta eficiencia para motor'
+      description: 'Pastillas de freno de alta calidad'
     },
     {
       id: 3,
-      name: 'Amortiguadores Traseros Sport',
+      name: 'Amortiguadores Delanteros',
       price: 299.99,
       originalPrice: 350.00,
-      image: 'assets/images/products/shock-absorbers.jpg',
+      image: 'assets/products/suspension.png',
       category: 'Suspensión',
       brand: 'Bilstein',
       rating: 4.9,
       inStock: true,
-      description: 'Amortiguadores deportivos para mejor manejo'
+      description: 'Amortiguadores para suspensión delantera'
     },
     {
       id: 4,
-      name: 'Batería 12V 70Ah',
-      price: 159.99,
-      image: 'assets/images/products/battery.jpg',
-      category: 'Eléctrico',
-      brand: 'Bosch',
-      rating: 4.7,
-      inStock: false,
-      description: 'Batería de arranque de larga duración'
+      name: 'Bujías de Encendido NGK',
+      price: 24.99,
+      image: 'assets/products/bujias.png',
+      category: 'Motor',
+      brand: 'NGK',
+      rating: 4.6,
+      inStock: true,
+      description: 'Bujías de encendido de alta calidad'
     },
     {
       id: 5,
-      name: 'Discos de Freno Ventilados',
-      price: 179.99,
-      originalPrice: 220.00,
-      image: 'assets/images/products/brake-discs.jpg',
-      category: 'Frenos',
-      brand: 'ATE',
-      rating: 4.5,
-      inStock: true,
-      description: 'Discos de freno ventilados para mejor refrigeración'
-    },
-    {
-      id: 6,
-      name: 'Kit de Embrague Completo',
-      price: 449.99,
-      image: 'assets/images/products/clutch-kit.jpg',
-      category: 'Transmisión',
-      brand: 'LuK',
-      rating: 4.8,
-      inStock: true,
-      description: 'Kit completo de embrague con disco, plato y cojinete'
-    },
-    {
-      id: 7,
-      name: 'Neumáticos 205/55R16',
-      price: 89.99,
-      image: 'assets/images/products/tires.jpg',
-      category: 'Neumáticos',
-      brand: 'Michelin',
-      rating: 4.6,
-      inStock: true,
-      description: 'Neumáticos de alta calidad para todas las estaciones'
-    },
-    {
-      id: 8,
-      name: 'Faros LED H7',
+      name: 'Faros Delanteros LED',
       price: 129.99,
       originalPrice: 160.00,
-      image: 'assets/images/products/led-headlights.jpg',
+      image: 'assets/products/faros.png',
       category: 'Eléctrico',
       brand: 'Philips',
       rating: 4.9,
       inStock: true,
-      description: 'Faros LED de alta luminosidad y bajo consumo'
+      description: 'Faros LED delanteros de alta luminosidad'
+    },
+    {
+      id: 6,
+      name: 'Caño de Escape Deportivo',
+      price: 199.99,
+      image: 'assets/products/escape.png',
+      category: 'Escape',
+      brand: 'Akrapovic',
+      rating: 4.5,
+      inStock: true,
+      description: 'Caño de escape deportivo de acero inoxidable'
     }
   ];
 
