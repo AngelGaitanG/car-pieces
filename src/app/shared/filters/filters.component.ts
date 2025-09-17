@@ -11,13 +11,6 @@ import { CustomSelectComponent, SelectOption } from '../custom-select/custom-sel
 export class FiltersComponent {
   @Output() searchClicked = new EventEmitter<void>();
 
-  categories: SelectOption[] = [
-    { value: 'all', label: 'Todas' },
-    { value: 'engine', label: 'Motor' },
-    { value: 'brakes', label: 'Frenos' },
-    { value: 'suspension', label: 'Suspensión' },
-    { value: 'electrical', label: 'Eléctrico' }
-  ];
 
   year: SelectOption[] = [
     { value: 'now', label: 'Año actual' },

@@ -119,3 +119,50 @@
     }
   }
 }
+
+// Estilos responsive para móviles
+@media (max-width: 768px) {
+  .select-header {
+    padding: 8px 12px;
+    font-size: 0.9rem;
+    
+    .selected-text {
+      font-size: 0.9rem;
+    }
+    
+    i {
+      font-size: 10px;
+      margin-left: 8px;
+    }
+  }
+  
+  .options-container {
+    .option-item {
+      padding: 8px 12px;
+      font-size: 0.9rem;
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .select-header {
+    padding: 6px 10px;
+    font-size: 0.85rem;
+    
+    .selected-text {
+      font-size: 0.85rem;
+    }
+    
+    i {
+      font-size: 9px;
+      margin-left: 6px;
+    }
+  }
+  
+  .options-container {
+    .option-item {
+      padding: 6px 10px;
+      font-size: 0.85rem;
+    }
+  }
+}

@@ -12,7 +12,6 @@
   gap: 10px;
   
 
-
   button {
     background-color: #BDE000;
     color: black;
@@ -27,4 +26,35 @@
     }
   }
 
+  // Versión mobile - tablets
+  @media (max-width: 768px) {
+    margin-top: 1.5rem;
+    padding: 15px;
+    width: 87%;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    
+    button {
+      padding: 8px 10px;
+      font-size: 0.9rem;
+      // min-width: 120px;
+    }
+  }
+
+  // Versión mobile - smartphones
+  @media (max-width: 480px) {
+    margin-top: 1rem;
+    // padding: 12px;
+    gap: 6px;
+    // flex-direction: column;
+    
+    button {
+      padding: 8px 15px;
+      font-size: 0.85rem;
+      // width: 100%;
+      margin-top: 8px;
+    }
+  }
 }
