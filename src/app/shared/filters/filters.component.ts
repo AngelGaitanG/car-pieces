@@ -1,5 +1,6 @@
-import { Component, Output, EventEmitter } from '@angular/core';
+import { Component, Output, EventEmitter, OnInit, AfterViewInit } from '@angular/core';
 import { CustomSelectComponent, SelectOption } from '../custom-select/custom-select.component';
+import { gsap } from 'gsap';
 
 @Component({
   selector: 'app-filters',
@@ -8,7 +9,7 @@ import { CustomSelectComponent, SelectOption } from '../custom-select/custom-sel
   templateUrl: './filters.component.html',
   styleUrl: './filters.component.scss'
 })
-export class FiltersComponent {
+export class FiltersComponent implements OnInit, AfterViewInit {
   @Output() searchClicked = new EventEmitter<void>();
 
 
@@ -46,6 +47,51 @@ export class FiltersComponent {
 
   selectedCategory: string = 'all';
   selectedYear: string = 'now'; 
+
+  ngOnInit() {
+    // Configurar estados iniciales para animaciones
+    this.initializeAnimations();
+  }
+
+  ngAfterViewInit() {
+    // Ejecutar animaciones después de que la vista esté lista
+    this.animateOnLoad();
+  }
+
+  private initializeAnimations() {
+    // Configurar estados iniciales para elementos que se van a animar
+    gsap.set('.filters-container', { opacity: 0, y: 30 });
+    gsap.set('app-custom-select', { opacity: 0, x: -20 });
+    gsap.set('.search-button', { opacity: 0, scale: 0.8 });
+  }
+
+  private animateOnLoad() {
+    // Timeline para animar la entrada de los filtros
+    const tl = gsap.timeline({ delay: 0.5 }); // Delay para que aparezcan después del carrousel
+
+    // Animar el contenedor principal
+    tl.to('.filters-container', {
+      opacity: 1,
+      y: 0,
+      duration: 0.6,
+      ease: 'power2.out'
+    })
+    // Animar los selects uno por uno
+    .to('app-custom-select', {
+      opacity: 1,
+      x: 0,
+      duration: 0.4,
+      stagger: 0.1,
+      ease: 'power2.out'
+    }, '-=0.3')
+    // Animar el botón de búsqueda
+    .to('.search-button', {
+      opacity: 1,
+      scale: 1,
+      duration: 0.5,
+      ease: 'back.out(1.7)'
+    }, '-=0.2');
+  }
 
   onCategoryChange(value: string) {
     this.selectedCategory = value;

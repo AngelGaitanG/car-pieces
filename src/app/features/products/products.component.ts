@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, OnInit, AfterViewInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { gsap } from 'gsap';
 
 export interface Product {
   id: number;
@@ -20,7 +21,7 @@ export interface Product {
   templateUrl: './products.component.html',
   styleUrl: './products.component.scss'
 })
-export class ProductsComponent {
+export class ProductsComponent implements OnInit, AfterViewInit {
   products: Product[] = [
     {
       id: 1,
@@ -97,6 +98,66 @@ export class ProductsComponent {
   filteredProducts: Product[] = this.products;
   sortBy: string = 'name';
   sortOrder: 'asc' | 'desc' = 'asc';
+
+  ngOnInit() {
+    // Configurar estados iniciales para animaciones
+    this.initializeAnimations();
+  }
+
+  ngAfterViewInit() {
+    // Ejecutar animaciones después de que la vista esté lista
+    this.animateOnLoad();
+  }
+
+  private initializeAnimations() {
+    // Configurar estados iniciales para elementos que se van a animar
+    gsap.set('.products-header', { opacity: 0, y: -20 });
+    gsap.set('.sort-controls', { opacity: 0, x: 20 });
+    gsap.set('.product-card', { opacity: 0, y: 50, scale: 0.9 });
+  }
+
+  private animateOnLoad() {
+    // Timeline para animar la entrada de los productos
+    const tl = gsap.timeline({ delay: 0.8 }); // Delay para que aparezcan después de los filtros
+
+    // Animar el header de productos
+    tl.to('.products-header', {
+      opacity: 1,
+      y: 0,
+      duration: 0.6,
+      ease: 'power2.out'
+    })
+    // Animar los controles de ordenamiento
+    .to('.sort-controls', {
+      opacity: 1,
+      x: 0,
+      duration: 0.5,
+      ease: 'power2.out'
+    }, '-=0.3')
+    // Animar las cards de productos con stagger
+    .to('.product-card', {
+      opacity: 1,
+      y: 0,
+      scale: 1,
+      duration: 0.6,
+      stagger: 0.1,
+      ease: 'back.out(1.7)'
+    }, '-=0.2');
+  }
+
+  private animateProductHover(element: HTMLElement, isHover: boolean) {
+    gsap.to(element, {
+      scale: isHover ? 1.05 : 1,
+      y: isHover ? -5 : 0,
+      duration: 0.3,
+      ease: 'power2.out'
+    });
+  }
+
+  onProductHover(event: MouseEvent, isHover: boolean) {
+    const card = event.currentTarget as HTMLElement;
+    this.animateProductHover(card, isHover);
+  }
 
   sortProducts(event: Event) {
     const target = event.target as HTMLSelectElement;

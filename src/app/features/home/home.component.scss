@@ -167,8 +167,9 @@
   }
   
   .products-section {
-    height: calc(100vh - 350px); // Ajustar altura disponible
-    max-height: 60vh;
+    // height: calc(100vh - 350px); // Ajustar altura disponible
+    // max-height: 60vh;
+    height: 100%;
   }
 }
 
@@ -191,8 +192,8 @@
   }
   
   .products-section {
-    height: calc(100vh - 300px);
-    max-height: 50vh;
+    // height: calc(100vh - 300px);
+    // max-height: 50vh;
     width: 95%; // Más ancho en mobile
   }
 }

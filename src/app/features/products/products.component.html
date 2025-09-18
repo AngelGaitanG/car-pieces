@@ -1,6 +1,10 @@
 <div class="products-container">
   <div class="products-grid">
-    <div *ngFor="let product of filteredProducts; trackBy: trackByProductId" class="product-card" [class.out-of-stock]="!product.inStock">
+    <div *ngFor="let product of filteredProducts; trackBy: trackByProductId" 
+         class="product-card" 
+         [class.out-of-stock]="!product.inStock"
+         (mouseenter)="onProductHover($event, true)"
+         (mouseleave)="onProductHover($event, false)">
       <div class="product-image">
         <img [src]="product.image" [alt]="product.name" onerror="this.src='assets/images/placeholder-product.jpg'">
         <div *ngIf="!product.inStock" class="out-of-stock-overlay">
