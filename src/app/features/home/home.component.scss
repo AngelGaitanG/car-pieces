@@ -131,6 +131,10 @@
   width: 1250px;
   height: 70%;
   overflow-y: scroll;
+
+  @media (max-width: 768px) {
+    width: 95%;
+  }
 }
 
 @keyframes fadeInUp {
