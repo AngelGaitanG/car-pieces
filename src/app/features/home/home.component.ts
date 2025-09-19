@@ -31,6 +31,8 @@ export class HomeComponent implements OnInit, AfterViewInit {
   ];
 
   activeCarrouselItem = this.carrouselItems[0];
+  currentCarrouselIndex = 0;
+  carrouselInterval: any = null;
 
   constructor(private elementRef: ElementRef) {}
 
@@ -42,6 +44,8 @@ export class HomeComponent implements OnInit, AfterViewInit {
   ngAfterViewInit() {
     // Ejecutar animaciones después de que la vista esté lista
     this.animateOnLoad();
+    // Iniciar la rotación automática del carrousel
+    this.startCarrouselRotation();
   }
 
   private initializeAnimations() {
@@ -78,14 +82,69 @@ export class HomeComponent implements OnInit, AfterViewInit {
     }, '-=0.6');
   }
 
+  private startCarrouselRotation() {
+    // Rotar automáticamente cada 4 segundos
+    this.carrouselInterval = setInterval(() => {
+      if (!this.showProducts) {
+        this.nextCarrouselItem();
+      }
+    }, 4000);
+  }
+
+  private nextCarrouselItem() {
+    // Animar salida del elemento actual
+    const exitTimeline = gsap.timeline();
+    
+    exitTimeline.to('.carrousel-item h1', {
+      opacity: 0,
+      x: -30,
+      duration: 0.4,
+      ease: 'power2.in'
+    })
+    .to('.carrousel-hero img', {
+      opacity: 0,
+      scale: 0.9,
+      duration: 0.4,
+      ease: 'power2.in'
+    }, '-=0.2')
+    .call(() => {
+      // Cambiar al siguiente elemento
+      this.currentCarrouselIndex = (this.currentCarrouselIndex + 1) % this.carrouselItems.length;
+      this.activeCarrouselItem = this.carrouselItems[this.currentCarrouselIndex];
+    })
+    // Animar entrada del nuevo elemento
+    .to('.carrousel-item h1', {
+      opacity: 1,
+      x: 0,
+      duration: 0.5,
+      ease: 'power2.out'
+    })
+    .to('.carrousel-hero img', {
+      opacity: 1,
+      scale: 1,
+      duration: 0.6,
+      ease: 'back.out(1.7)'
+    }, '-=0.3');
+  }
+
+  private stopCarrouselRotation() {
+    if (this.carrouselInterval) {
+      clearInterval(this.carrouselInterval);
+      this.carrouselInterval = null;
+    }
+  }
+
   onSearch() {
+    // Detener la rotación automática del carrousel
+    this.stopCarrouselRotation();
+    
     // Cambiar el estado inmediatamente
     this.showProducts = true;
     
     // Timeline para coordinar todas las animaciones de transición
     const transitionTimeline = gsap.timeline();
 
-    // Primero animar la salida del carrousel y green neon
+    // Animar la salida del carrousel y green neon
     transitionTimeline.to('.carrousel', {
       opacity: 0,
       y: -30,
@@ -98,12 +157,6 @@ export class HomeComponent implements OnInit, AfterViewInit {
       duration: 0.3,
       ease: 'power2.in'
     }, '-=0.2')
-    // Animar el movimiento suave de los filtros hacia arriba
-    .to('app-filters', {
-      y: -100,
-      duration: 0.6,
-      ease: 'power2.inOut'
-    }, '-=0.1')
     // Pequeña pausa para que Angular detecte el cambio de estado
     .to({}, { duration: 0.1 })
     // Animar la entrada de la sección de productos
@@ -116,5 +169,10 @@ export class HomeComponent implements OnInit, AfterViewInit {
         ease: 'power2.out'
       }
     );
+  }
+
+  ngOnDestroy() {
+    // Limpiar el intervalo al destruir el componente
+    this.stopCarrouselRotation();
   }
 }

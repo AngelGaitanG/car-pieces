@@ -1,0 +1,115 @@
+<div class="register-container">
+  <h2 class="register-title">Crear Cuenta</h2>
+  
+  <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="register-form">
+    <div class="form-row">
+      <div class="form-group">
+        <label for="firstName">Nombre</label>
+        <div class="input-wrapper">
+          <i class="fas fa-user input-icon"></i>
+          <input 
+            type="text" 
+            id="firstName" 
+            formControlName="firstName"
+            placeholder="Tu nombre"
+            [class.error]="registerForm.get('firstName')?.errors && registerForm.get('firstName')?.touched">
+        </div>
+        <span class="error-message" *ngIf="getFieldError('firstName')">{{ getFieldError('firstName') }}</span>
+      </div>
+
+      <div class="form-group">
+        <label for="lastName">Apellido</label>
+        <div class="input-wrapper">
+          <i class="fas fa-user input-icon"></i>
+          <input 
+            type="text" 
+            id="lastName" 
+            formControlName="lastName"
+            placeholder="Tu apellido"
+            [class.error]="registerForm.get('lastName')?.errors && registerForm.get('lastName')?.touched">
+        </div>
+        <span class="error-message" *ngIf="getFieldError('lastName')">{{ getFieldError('lastName') }}</span>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="email">Email</label>
+      <div class="input-wrapper">
+        <i class="fas fa-envelope input-icon"></i>
+        <input 
+          type="email" 
+          id="email" 
+          formControlName="email"
+          placeholder="tu@email.com"
+          [class.error]="registerForm.get('email')?.errors && registerForm.get('email')?.touched">
+      </div>
+      <span class="error-message" *ngIf="getFieldError('email')">{{ getFieldError('email') }}</span>
+    </div>
+
+    <div class="form-group">
+      <label for="password">Contraseña</label>
+      <div class="input-wrapper">
+        <i class="fas fa-lock input-icon"></i>
+        <input 
+          [type]="showPassword ? 'text' : 'password'" 
+          id="password" 
+          formControlName="password"
+          placeholder="Mínimo 6 caracteres"
+          [class.error]="registerForm.get('password')?.errors && registerForm.get('password')?.touched">
+        <button 
+          type="button" 
+          class="password-toggle"
+          (click)="togglePasswordVisibility('password')">
+          <i [class]="showPassword ? 'fas fa-eye-slash' : 'fas fa-eye'"></i>
+        </button>
+      </div>
+      <span class="error-message" *ngIf="getFieldError('password')">{{ getFieldError('password') }}</span>
+    </div>
+
+    <div class="form-group">
+      <label for="confirmPassword">Confirmar Contraseña</label>
+      <div class="input-wrapper">
+        <i class="fas fa-lock input-icon"></i>
+        <input 
+          [type]="showConfirmPassword ? 'text' : 'password'" 
+          id="confirmPassword" 
+          formControlName="confirmPassword"
+          placeholder="Repite tu contraseña"
+          [class.error]="(registerForm.get('confirmPassword')?.errors && registerForm.get('confirmPassword')?.touched) || (registerForm.errors?.['passwordMismatch'] && registerForm.get('confirmPassword')?.touched)">
+        <button 
+          type="button" 
+          class="password-toggle"
+          (click)="togglePasswordVisibility('confirmPassword')">
+          <i [class]="showConfirmPassword ? 'fas fa-eye-slash' : 'fas fa-eye'"></i>
+        </button>
+      </div>
+      <span class="error-message" *ngIf="getFieldError('confirmPassword')">{{ getFieldError('confirmPassword') }}</span>
+    </div>
+
+    <div class="form-group terms-group">
+      <label class="checkbox-label">
+        <input type="checkbox" formControlName="acceptTerms">
+        <span class="checkmark"></span>
+        Acepto los <a href="#" class="terms-link">términos y condiciones</a> y la <a href="#" class="terms-link">política de privacidad</a>
+      </label>
+      <span class="error-message" *ngIf="getFieldError('acceptTerms')">{{ getFieldError('acceptTerms') }}</span>
+    </div>
+
+    <div class="register-actions">
+      <button 
+        type="submit" 
+        class="btn-register"
+        [disabled]="isLoading">
+        <span *ngIf="!isLoading">Crear Cuenta</span>
+        <span *ngIf="isLoading" class="loading-spinner">
+          <i class="fas fa-spinner fa-spin"></i>
+          Creando cuenta...
+        </span>
+      </button>
+    </div>
+  </form>
+
+  <div class="auth-links">
+    <p>¿Ya tienes una cuenta? <a routerLink="/auth/login" class="login-link">Inicia sesión aquí</a></p>
+  </div>
+</div>

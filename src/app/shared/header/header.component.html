@@ -4,10 +4,23 @@
     </span>
 </div>
 <div class="menu">
-    <i class="fas fa-search" 
+    <i class="fas fa-shopping-cart" 
        (mouseenter)="onIconHover($event, true)"
        (mouseleave)="onIconHover($event, false)"></i>
-    <i class="fas fa-user"
-       (mouseenter)="onIconHover($event, true)"
-       (mouseleave)="onIconHover($event, false)"></i>
+    <div class="user-menu-container">
+        <i class="fas fa-user"
+           (mouseenter)="onIconHover($event, true)"
+           (mouseleave)="onIconHover($event, false)"
+           (click)="toggleUserMenu()"></i>
+        <div class="user-dropdown" [class.show]="isUserMenuOpen">
+            <a routerLink="/auth/login" class="dropdown-item" (click)="closeUserMenu()">
+                <i class="fas fa-sign-in-alt"></i>
+                Iniciar Sesión
+            </a>
+            <a routerLink="/auth/register" class="dropdown-item" (click)="closeUserMenu()">
+                <i class="fas fa-user-plus"></i>
+                Registrarse
+            </a>
+        </div>
+    </div>
 </div>

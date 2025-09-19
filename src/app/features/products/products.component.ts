@@ -111,45 +111,81 @@ export class ProductsComponent implements OnInit, AfterViewInit {
 
   private initializeAnimations() {
     // Configurar estados iniciales para elementos que se van a animar
-    gsap.set('.products-header', { opacity: 0, y: -20 });
-    gsap.set('.sort-controls', { opacity: 0, x: 20 });
-    gsap.set('.product-card', { opacity: 0, y: 50, scale: 0.9 });
+    gsap.set('.products-header', { opacity: 0, y: -50, scale: 0.8 });
+    gsap.set('.sort-controls', { opacity: 0, x: 50 });
+    gsap.set('.product-card', { 
+      opacity: 0, 
+      y: 80, 
+      scale: 0.7, 
+      rotationY: 15,
+      boxShadow: '0 5px 15px rgba(0, 0, 0, 0.1)'
+    });
   }
 
   private animateOnLoad() {
     // Timeline para animar la entrada de los productos
-    const tl = gsap.timeline({ delay: 0.8 }); // Delay para que aparezcan después de los filtros
+    const tl = gsap.timeline({ delay: 0.3 }); // Delay reducido para mayor fluidez
 
-    // Animar el header de productos
-    tl.to('.products-header', {
-      opacity: 1,
-      y: 0,
-      duration: 0.6,
-      ease: 'power2.out'
-    })
+    // Animar el header de productos con efecto más dramático
+    tl.fromTo('.products-header', 
+      { opacity: 0, y: -50, scale: 0.8 },
+      {
+        opacity: 1,
+        y: 0,
+        scale: 1,
+        duration: 0.8,
+        ease: 'back.out(1.7)'
+      }
+    )
     // Animar los controles de ordenamiento
-    .to('.sort-controls', {
-      opacity: 1,
-      x: 0,
-      duration: 0.5,
+    .fromTo('.sort-controls',
+      { opacity: 0, x: 50 },
+      {
+        opacity: 1,
+        x: 0,
+        duration: 0.6,
+        ease: 'power2.out'
+      }, '-=0.4')
+    // Animar las cards de productos con efectos más bonitos
+    .fromTo('.product-card', 
+      { 
+        opacity: 0, 
+        y: 80, 
+        scale: 0.7,
+        rotationY: 15
+      },
+      {
+        opacity: 1,
+        y: 0,
+        scale: 1,
+        rotationY: 0,
+        duration: 0.8,
+        stagger: {
+          amount: 0.6,
+          from: 'start'
+        },
+        ease: 'back.out(1.4)'
+      }, '-=0.2')
+    // Efecto final de brillo en las cards
+    .to('.product-card', {
+      boxShadow: '0 10px 30px rgba(189, 224, 0, 0.2)',
+      duration: 0.3,
+      stagger: 0.05,
       ease: 'power2.out'
     }, '-=0.3')
-    // Animar las cards de productos con stagger
     .to('.product-card', {
-      opacity: 1,
-      y: 0,
-      scale: 1,
-      duration: 0.6,
-      stagger: 0.1,
-      ease: 'back.out(1.7)'
-    }, '-=0.2');
+      boxShadow: '0 5px 15px rgba(0, 0, 0, 0.1)',
+      duration: 0.4,
+      stagger: 0.05,
+      ease: 'power2.out'
+    });
   }
 
   private animateProductHover(element: HTMLElement, isHover: boolean) {
     gsap.to(element, {
-      scale: isHover ? 1.05 : 1,
-      y: isHover ? -5 : 0,
-      duration: 0.3,
+      scale: isHover ? 1.02 : 1,
+      y: isHover ? -3 : 0,
+      duration: 0.15,
       ease: 'power2.out'
     });
   }

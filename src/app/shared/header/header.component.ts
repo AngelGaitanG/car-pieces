@@ -1,14 +1,16 @@
 import { Component, OnInit, AfterViewInit } from '@angular/core';
+import { RouterModule } from '@angular/router';
 import { gsap } from 'gsap';
 
 @Component({
   selector: 'app-header',
   standalone: true,
-  imports: [],
+  imports: [RouterModule],
   templateUrl: './header.component.html',
   styleUrl: './header.component.scss'
 })
 export class HeaderComponent implements OnInit, AfterViewInit {
+  isUserMenuOpen = false;
 
   ngOnInit() {
     // Configurar estados iniciales para animaciones
@@ -56,5 +58,14 @@ export class HeaderComponent implements OnInit, AfterViewInit {
       duration: 0.3,
       ease: 'power2.out'
     });
+  }
+
+  toggleUserMenu() {
+    this.isUserMenuOpen = !this.isUserMenuOpen;
+    console.log('FUNCIONA')
+  }
+
+  closeUserMenu() {
+    this.isUserMenuOpen = false;
   }
 }

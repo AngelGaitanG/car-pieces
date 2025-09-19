@@ -12,7 +12,7 @@
     top: 0;
     left: 0;
     right: 0;
-    z-index: 1000;
+    z-index: 99999;
     
     .logo {
         span {
@@ -31,6 +31,63 @@
             height: auto;
             font-size: 1.3rem; /* Aumentando el tamaño del icono */
             cursor: pointer;
+        }
+
+        .user-menu-container {
+            position: relative;
+            display: inline-block;
+
+            .user-dropdown {
+                position: absolute;
+                top: 100%;
+                right: 0;
+                background: rgba(0, 0, 0, 0.9);
+                backdrop-filter: blur(10px);
+                border: 1px solid rgba(189, 224, 0, 0.3);
+                border-radius: 10px;
+                min-width: 180px;
+                box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+                opacity: 0;
+                visibility: hidden;
+                transform: translateY(-10px);
+                transition: all 0.3s ease;
+                z-index: 10000;
+                margin-top: 10px;
+
+                &.show {
+                    opacity: 1;
+                    visibility: visible;
+                    transform: translateY(0);
+                }
+
+                .dropdown-item {
+                    display: flex;
+                    align-items: center;
+                    gap: 10px;
+                    padding: 12px 16px;
+                    color: #fff;
+                    text-decoration: none;
+                    transition: all 0.3s ease;
+                    font-size: 0.9rem;
+                    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+
+                    &:last-child {
+                        border-bottom: none;
+                    }
+
+                    &:hover {
+                        background: rgba(189, 224, 0, 0.1);
+                        color: #BDE000;
+                        transform: translateX(5px);
+                    }
+
+                    i {
+                        font-size: 0.9rem;
+                        width: 16px;
+                        text-align: center;
+                    }
+                }
+            }
         }
     }
 }
