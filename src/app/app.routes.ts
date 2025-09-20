@@ -6,6 +6,14 @@ export const routes: Routes = [
         loadComponent: () => import('../app/features/home/home.component').then((mod) => mod.HomeComponent),
     },
     {
+        path: 'products',
+        loadComponent: () => import('./features/products/products.component').then((mod) => mod.ProductsComponent),
+    },
+    {
+        path: 'product/:id',
+        loadComponent: () => import('./features/product-detail/product-detail.component').then((mod) => mod.ProductDetailComponent),
+    },
+    {
         path: 'auth',
         loadComponent: () => import('./shared/auth-layout/auth-layout.component').then((mod) => mod.AuthLayoutComponent),
         children: [

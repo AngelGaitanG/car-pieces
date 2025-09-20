@@ -1,5 +1,6 @@
 import { Component, OnInit, AfterViewInit, ElementRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { RouterModule } from '@angular/router';
 import { FiltersComponent } from '../../shared/filters/filters.component';
 import { ProductsComponent } from '../products/products.component';
 import { gsap } from 'gsap';
@@ -7,7 +8,7 @@ import { gsap } from 'gsap';
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [CommonModule, FiltersComponent, ProductsComponent],
+  imports: [CommonModule, RouterModule, FiltersComponent, ProductsComponent],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss'
 })

@@ -1,0 +1,215 @@
+<div class="product-detail-container">
+  <!-- Hero Section with Product Preview -->
+  <div class="hero-section">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <i class="fas fa-star"></i>
+        <span>PRODUCTO DESTACADO</span>
+      </div>
+      <h1 class="hero-title">{{ product?.name || 'Filtro de Aceite Premium' }}</h1>
+      <p class="hero-subtitle">Calidad superior para tu vehículo</p>
+    </div>
+    <div class="hero-image">
+      <div class="image-glow"></div>
+      <img [src]="selectedImage || product?.mainImage || '/assets/placeholder-product.jpg'" 
+           [alt]="product?.name" 
+           class="hero-product-image">
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <!-- Breadcrumb -->
+    <nav class="breadcrumb">
+      <div class="breadcrumb-container">
+        <a routerLink="/" class="breadcrumb-link">
+          <i class="fas fa-home"></i>
+          <span>Inicio</span>
+        </a>
+        <i class="fas fa-chevron-right separator"></i>
+        <a routerLink="/products" class="breadcrumb-link">
+          <i class="fas fa-th-large"></i>
+          <span>Productos</span>
+        </a>
+        <i class="fas fa-chevron-right separator"></i>
+        <span class="current">
+          <i class="fas fa-tag"></i>
+          <span>{{ product?.name || 'Detalle del Producto' }}</span>
+        </span>
+      </div>
+    </nav>
+
+    <!-- Product Details Card -->
+    <div class="product-card">
+      <div class="card-header">
+        <div class="product-badge">
+          <i class="fas fa-certificate"></i>
+          <span>CALIDAD PREMIUM</span>
+        </div>
+        <div class="product-status">
+          <div class="status-indicator available"></div>
+          <span>En Stock</span>
+        </div>
+      </div>
+
+      <div class="card-content">
+        <!-- Product Gallery -->
+        <div class="product-gallery">
+          <div class="main-image-container">
+            <div class="image-frame">
+              <div class="frame-glow"></div>
+              <img [src]="selectedImage || product?.mainImage || '/assets/placeholder-product.jpg'" 
+                   [alt]="product?.name" 
+                   class="main-product-image">
+              <div class="image-overlay">
+                <button class="zoom-btn">
+                  <i class="fas fa-search-plus"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+          
+          <div class="thumbnail-gallery" *ngIf="product?.images && (product?.images?.length || 0) > 1">
+              <div 
+                *ngFor="let image of product?.images"
+                class="thumbnail-container"
+                [class.active]="selectedImage === image"
+                (click)="selectImage(image)">
+                <img [src]="image" [alt]="product?.name || 'Producto'" class="thumbnail-image">
+              <div class="thumbnail-overlay"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product Information -->
+        <div class="product-information">
+          <div class="info-header">
+            <h2 class="product-name">{{ product?.name || 'Filtro de Aceite Premium' }}</h2>
+            <div class="product-code">
+              <i class="fas fa-barcode"></i>
+              <span>SKU: FLT-001-PRO</span>
+            </div>
+          </div>
+
+          <!-- Rating Section -->
+          <div class="rating-section">
+            <div class="stars-container">
+              <div class="stars">
+                <i *ngFor="let star of getStars(product?.rating || 4.8)" 
+                   class="fas fa-star" 
+                   [class.filled]="star"></i>
+              </div>
+              <span class="rating-value">{{ product?.rating || 4.8 }}</span>
+            </div>
+            <div class="rating-details">
+              <span class="review-count">{{ product?.reviewCount || 127 }} reseñas</span>
+              <a href="#reviews" class="view-reviews">Ver todas</a>
+            </div>
+          </div>
+
+          <!-- Price Section -->
+          <div class="price-section">
+            <div class="price-container">
+              <div class="current-price">
+                <span class="currency">$</span>
+                <span class="amount">{{ product?.price || '89.99' }}</span>
+              </div>
+              <div class="price-details" *ngIf="product?.originalPrice && product?.price && (product?.originalPrice || 0) > (product?.price || 0)">
+                <span class="original-price">${{ product?.originalPrice }}</span>
+                <span class="savings">Ahorras ${{ ((product?.originalPrice || 0) - (product?.price || 0)).toFixed(2) }}</span>
+              </div>
+            </div>
+            <div class="discount-badge" *ngIf="product?.discount">
+              <i class="fas fa-percent"></i>
+              <span>{{ product?.discount }}% OFF</span>
+            </div>
+          </div>
+
+          <!-- Product Features -->
+          <div class="features-section">
+            <h3 class="features-title">
+              <i class="fas fa-cogs"></i>
+              Características Principales
+            </h3>
+            <div class="features-grid">
+              <div class="feature-item">
+                <i class="fas fa-shield-alt"></i>
+                <div class="feature-content">
+                  <span class="feature-label">Garantía</span>
+                  <span class="feature-value">2 años</span>
+                </div>
+              </div>
+              <div class="feature-item">
+                <i class="fas fa-tools"></i>
+                <div class="feature-content">
+                  <span class="feature-label">Instalación</span>
+                  <span class="feature-value">Fácil</span>
+                </div>
+              </div>
+              <div class="feature-item">
+                <i class="fas fa-leaf"></i>
+                <div class="feature-content">
+                  <span class="feature-label">Eco-Friendly</span>
+                  <span class="feature-value">Sí</span>
+                </div>
+              </div>
+              <div class="feature-item">
+                <i class="fas fa-certificate"></i>
+                <div class="feature-content">
+                  <span class="feature-label">Certificación</span>
+                  <span class="feature-value">ISO 9001</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Description -->
+          <div class="description-section">
+            <h3 class="description-title">
+              <i class="fas fa-info-circle"></i>
+              Descripción del Producto
+            </h3>
+            <div class="description-content">
+              <p>{{ product?.description || 'Filtro de aceite de alta calidad diseñado para proporcionar una filtración superior y proteger tu motor. Fabricado con materiales premium que garantizan durabilidad y rendimiento óptimo.' }}</p>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="action-section">
+            <div class="quantity-selector">
+              <label class="quantity-label">
+                <i class="fas fa-sort-numeric-up"></i>
+                Cantidad
+              </label>
+              <div class="quantity-controls">
+                <button class="quantity-btn decrease">
+                  <i class="fas fa-minus"></i>
+                </button>
+                <input type="number" value="1" min="1" class="quantity-input">
+                <button class="quantity-btn increase">
+                  <i class="fas fa-plus"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="action-buttons">
+              <button class="btn btn-primary add-to-cart" (click)="addToCart()">
+                <i class="fas fa-shopping-cart"></i>
+                <span>Agregar al Carrito</span>
+                <div class="btn-glow"></div>
+              </button>
+              <button class="btn btn-secondary add-to-wishlist" (click)="addToWishlist()">
+                <i class="fas fa-heart"></i>
+                <span>Favoritos</span>
+              </button>
+              <button class="btn btn-outline share-btn">
+                <i class="fas fa-share-alt"></i>
+                <span>Compartir</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
