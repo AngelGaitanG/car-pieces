@@ -1,18 +1,26 @@
-import { Component, OnInit, AfterViewInit } from '@angular/core';
+import { Component, OnInit, Input, OnChanges, SimpleChanges } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { Router } from '@angular/router';
+import { FilterCriteria } from '../../shared/filters/filters.component';
 import { gsap } from 'gsap';
 
 export interface Product {
   id: number;
   name: string;
+  brand: string;
   price: number;
   originalPrice?: number;
   image: string;
   category: string;
-  brand: string;
   rating: number;
   inStock: boolean;
   description: string;
+  compatibility?: {
+    year?: string;
+    make?: string;
+    model?: string;
+    engine?: string;
+  };
 }
 
 @Component({
@@ -21,8 +29,10 @@ export interface Product {
   templateUrl: './products.component.html',
   styleUrl: './products.component.scss'
 })
-export class ProductsComponent implements OnInit, AfterViewInit {
-  products: Product[] = [
+export class ProductsComponent implements OnInit, OnChanges {
+  @Input() filters: FilterCriteria = {};
+  
+  allProducts: Product[] = [
     {
       id: 1,
       name: 'Batería 12V 70Ah Premium',
@@ -33,7 +43,13 @@ export class ProductsComponent implements OnInit, AfterViewInit {
       brand: 'Bosch',
       rating: 4.7,
       inStock: true,
-      description: 'Batería de arranque de larga duración'
+      description: 'Batería de arranque de larga duración',
+      compatibility: {
+        year: '2020',
+        make: 'toyota',
+        model: 'camry',
+        engine: '2.5L'
+      }
     },
     {
       id: 2,
@@ -45,7 +61,13 @@ export class ProductsComponent implements OnInit, AfterViewInit {
       brand: 'Brembo',
       rating: 4.8,
       inStock: true,
-      description: 'Pastillas de freno de alta calidad'
+      description: 'Pastillas de freno de alta calidad',
+      compatibility: {
+        year: '2021',
+        make: 'honda',
+        model: 'civic',
+        engine: '2.0L'
+      }
     },
     {
       id: 3,
@@ -68,7 +90,13 @@ export class ProductsComponent implements OnInit, AfterViewInit {
       brand: 'NGK',
       rating: 4.6,
       inStock: true,
-      description: 'Bujías de encendido de alta calidad'
+      description: 'Bujías de encendido de alta calidad',
+      compatibility: {
+        year: '2022',
+        make: 'ford',
+        model: 'f150',
+        engine: '3.5L'
+      }
     },
     {
       id: 5,
@@ -95,18 +123,65 @@ export class ProductsComponent implements OnInit, AfterViewInit {
     }
   ];
 
-  filteredProducts: Product[] = this.products;
+  products: Product[] = [];
+  filteredProducts: Product[] = [];
   sortBy: string = 'name';
   sortOrder: 'asc' | 'desc' = 'asc';
 
+  constructor(private router: Router) {}
+
   ngOnInit() {
+    // Inicializar productos
+    this.products = [...this.allProducts];
+    this.filteredProducts = [...this.products];
+    this.applyFilters();
     // Configurar estados iniciales para animaciones
     this.initializeAnimations();
   }
 
-  ngAfterViewInit() {
-    // Ejecutar animaciones después de que la vista esté lista
-    this.animateOnLoad();
+  ngOnChanges(changes: SimpleChanges) {
+    if (changes['filters']) {
+      this.applyFilters();
+    }
+  }
+
+  private applyFilters() {
+    let filtered = [...this.allProducts];
+
+    // Aplicar filtros
+    if (this.filters.year) {
+      filtered = filtered.filter(product => 
+        product.compatibility?.year?.includes(this.filters.year!)
+      );
+    }
+
+    if (this.filters.make) {
+      filtered = filtered.filter(product => 
+        product.compatibility?.make?.toLowerCase().includes(this.filters.make!.toLowerCase())
+      );
+    }
+
+    if (this.filters.model) {
+      filtered = filtered.filter(product => 
+        product.compatibility?.model?.toLowerCase().includes(this.filters.model!.toLowerCase())
+      );
+    }
+
+    if (this.filters.engine) {
+      filtered = filtered.filter(product => 
+        product.compatibility?.engine?.toLowerCase().includes(this.filters.engine!.toLowerCase())
+      );
+    }
+
+    if (this.filters.category) {
+      filtered = filtered.filter(product => 
+        product.category.toLowerCase() === this.filters.category!.toLowerCase()
+      );
+    }
+
+    this.products = filtered;
+    this.filteredProducts = [...filtered];
+    this.sortProducts({ target: { value: this.sortBy } } as any);
   }
 
   private initializeAnimations() {
@@ -259,5 +334,9 @@ export class ProductsComponent implements OnInit, AfterViewInit {
 
   getDiscountPercentage(originalPrice: number, currentPrice: number): number {
     return Math.round((1 - currentPrice / originalPrice) * 100);
+  }
+
+  viewProductDetail(productId: number): void {
+    this.router.navigate(['/product', productId]);
   }
 }

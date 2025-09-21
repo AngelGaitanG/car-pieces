@@ -74,6 +74,7 @@
   transition: all 0.2s ease;
   backdrop-filter: blur(2px);
   position: relative;
+  cursor: pointer;
   
   &:hover {
     transform: translateY(-3px);

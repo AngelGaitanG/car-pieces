@@ -14,10 +14,14 @@
         </div>
         <div class="green-neon"></div>
     }
-    <app-filters (searchClicked)="onSearch()" [class.openProductsActive]="!showProducts"></app-filters>
+    <app-filters 
+        (searchClicked)="onSearch()" 
+        (filtersChanged)="onFiltersChanged($event)"
+        [class.openProductsActive]="!showProducts">
+    </app-filters>
     @if (showProducts) {
         <section class="products-section">
-            <app-products></app-products>
+            <app-products [filters]="currentFilters"></app-products>
         </section>
     }
     

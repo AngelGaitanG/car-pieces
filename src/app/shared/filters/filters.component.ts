@@ -2,6 +2,14 @@ import { Component, Output, EventEmitter, OnInit, AfterViewInit } from '@angular
 import { CustomSelectComponent, SelectOption } from '../custom-select/custom-select.component';
 import { gsap } from 'gsap';
 
+export interface FilterCriteria {
+  year?: string;
+  make?: string;
+  model?: string;
+  engine?: string;
+  category?: string;
+}
+
 @Component({
   selector: 'app-filters',
   standalone: true,
@@ -11,6 +19,7 @@ import { gsap } from 'gsap';
 })
 export class FiltersComponent implements OnInit, AfterViewInit {
   @Output() searchClicked = new EventEmitter<void>();
+  @Output() filtersChanged = new EventEmitter<FilterCriteria>();
 
 
   year: SelectOption[] = [
@@ -46,7 +55,10 @@ export class FiltersComponent implements OnInit, AfterViewInit {
   ];
 
   selectedCategory: string = 'all';
-  selectedYear: string = 'now'; 
+  selectedYear: string = '';
+  selectedMake: string = '';
+  selectedModel: string = '';
+  selectedEngine: string = ''; 
 
   ngOnInit() {
     // Configurar estados iniciales para animaciones
@@ -95,15 +107,53 @@ export class FiltersComponent implements OnInit, AfterViewInit {
 
   onCategoryChange(value: string) {
     this.selectedCategory = value;
-    console.log('Categoría seleccionada:', value);
+    this.emitFilters();
   }
 
   onYearChange(value: string) {
     this.selectedYear = value;
-    console.log('Año seleccionada:', value);  
+    this.emitFilters();
+  }
+
+  onMakeChange(value: string) {
+    this.selectedMake = value;
+    // Reset model when make changes
+    this.selectedModel = '';
+    this.emitFilters();
+  }
+
+  onModelChange(value: string) {
+    this.selectedModel = value;
+    this.emitFilters();
+  }
+
+  onEngineChange(value: string) {
+    this.selectedEngine = value;
+    this.emitFilters();
+  }
+
+  private emitFilters() {
+    const filters: FilterCriteria = {
+      year: this.selectedYear || undefined,
+      make: this.selectedMake || undefined,
+      model: this.selectedModel || undefined,
+      engine: this.selectedEngine || undefined,
+      category: this.selectedCategory !== 'all' ? this.selectedCategory : undefined
+    };
+    this.filtersChanged.emit(filters);
   }
 
   onSearchClick() {
     this.searchClicked.emit();
+    this.emitFilters();
+  }
+
+  clearFilters() {
+    this.selectedYear = '';
+    this.selectedMake = '';
+    this.selectedModel = '';
+    this.selectedEngine = '';
+    this.selectedCategory = 'all';
+    this.emitFilters();
   }
 }

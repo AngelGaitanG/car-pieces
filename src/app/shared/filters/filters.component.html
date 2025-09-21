@@ -1,7 +1,28 @@
 <div class="filter-container">
-    <app-custom-select [options]="year" placeholder="Año"></app-custom-select>
-    <app-custom-select [options]="make" placeholder="Marca"></app-custom-select>
-    <app-custom-select [options]="model" placeholder="Modelo"></app-custom-select>
-    <app-custom-select [options]="engine" placeholder="Motor"></app-custom-select>
-    <button (click)="onSearchClick()">SEARCH</button>
+    <app-custom-select 
+        [options]="year" 
+        placeholder="Año" 
+        [selectedValue]="selectedYear"
+        (selectionChange)="onYearChange($event)">
+    </app-custom-select>
+    <app-custom-select 
+        [options]="make" 
+        placeholder="Marca" 
+        [selectedValue]="selectedMake"
+        (selectionChange)="onMakeChange($event)">
+    </app-custom-select>
+    <app-custom-select 
+        [options]="model" 
+        placeholder="Modelo" 
+        [selectedValue]="selectedModel"
+        (selectionChange)="onModelChange($event)">
+    </app-custom-select>
+    <app-custom-select 
+        [options]="engine" 
+        placeholder="Motor" 
+        [selectedValue]="selectedEngine"
+        (selectionChange)="onEngineChange($event)">
+    </app-custom-select>
+    <button class="search-button" (click)="onSearchClick()">BUSCAR</button>
+    <button class="clear-button" (click)="clearFilters()">LIMPIAR</button>
 </div>

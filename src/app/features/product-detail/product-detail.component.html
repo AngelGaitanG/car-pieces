@@ -1,57 +1,17 @@
 <div class="product-detail-container">
-  <!-- Hero Section with Product Preview -->
-  <div class="hero-section">
-    <div class="hero-content">
-      <div class="hero-badge">
-        <i class="fas fa-star"></i>
-        <span>PRODUCTO DESTACADO</span>
-      </div>
-      <h1 class="hero-title">{{ product?.name || 'Filtro de Aceite Premium' }}</h1>
-      <p class="hero-subtitle">Calidad superior para tu vehículo</p>
-    </div>
-    <div class="hero-image">
-      <div class="image-glow"></div>
-      <img [src]="selectedImage || product?.mainImage || '/assets/placeholder-product.jpg'" 
-           [alt]="product?.name" 
-           class="hero-product-image">
-    </div>
+  <!-- Back Button -->
+  <div class="back-button-container">
+    <button class="back-button" (click)="goBack()">
+      <i class="fas fa-arrow-left"></i>
+      <span>Volver a productos</span>
+    </button>
   </div>
 
   <!-- Main Content -->
   <div class="main-content">
-    <!-- Breadcrumb -->
-    <nav class="breadcrumb">
-      <div class="breadcrumb-container">
-        <a routerLink="/" class="breadcrumb-link">
-          <i class="fas fa-home"></i>
-          <span>Inicio</span>
-        </a>
-        <i class="fas fa-chevron-right separator"></i>
-        <a routerLink="/products" class="breadcrumb-link">
-          <i class="fas fa-th-large"></i>
-          <span>Productos</span>
-        </a>
-        <i class="fas fa-chevron-right separator"></i>
-        <span class="current">
-          <i class="fas fa-tag"></i>
-          <span>{{ product?.name || 'Detalle del Producto' }}</span>
-        </span>
-      </div>
-    </nav>
 
     <!-- Product Details Card -->
     <div class="product-card">
-      <div class="card-header">
-        <div class="product-badge">
-          <i class="fas fa-certificate"></i>
-          <span>CALIDAD PREMIUM</span>
-        </div>
-        <div class="product-status">
-          <div class="status-indicator available"></div>
-          <span>En Stock</span>
-        </div>
-      </div>
-
       <div class="card-content">
         <!-- Product Gallery -->
         <div class="product-gallery">

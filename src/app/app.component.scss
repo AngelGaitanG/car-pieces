@@ -1,9 +1,44 @@
 
 
-// header {
-//     // position: fixed;
-//     top: 0;
-//     width: 100%;
-//     // background-color: black;
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 99999;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(0px);
+    background-color: transparent;
+    
+    // Asegurar que el backdrop-filter funcione
+    -webkit-backdrop-filter: blur(0px);
+    
+    &.scrolled {
+        background-color: rgba(0, 0, 0, 0.8) !important;
+        backdrop-filter: blur(10px) !important;
+        -webkit-backdrop-filter: blur(10px) !important;
+        box-shadow: 0 2px 20px rgba(0, 0, 0, 0.3) !important;
+    }
+}
 
-// }
+// Alternativa usando CSS puro con animación
+@supports (animation-timeline: scroll()) {
+    header {
+        animation: header-scroll linear;
+        animation-timeline: scroll(root);
+        animation-range: 0px 100px;
+    }
+    
+    @keyframes header-scroll {
+        0% {
+            background-color: transparent;
+            backdrop-filter: blur(0px);
+            -webkit-backdrop-filter: blur(0px);
+        }
+        100% {
+            background-color: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
+        }
+    }
+}

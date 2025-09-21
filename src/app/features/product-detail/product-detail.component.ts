@@ -236,6 +236,7 @@ export class ProductDetailComponent implements OnInit {
   }
 
   goBack(): void {
-    this.router.navigate(['/products']);
+    // Navegar al home con parámetro para mostrar productos
+    this.router.navigate(['/'], { queryParams: { showProducts: 'true' } });
   }
 }

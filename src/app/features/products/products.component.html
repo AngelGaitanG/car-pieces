@@ -4,7 +4,8 @@
          class="product-card" 
          [class.out-of-stock]="!product.inStock"
          (mouseenter)="onProductHover($event, true)"
-         (mouseleave)="onProductHover($event, false)">
+         (mouseleave)="onProductHover($event, false)"
+         (click)="viewProductDetail(product.id)">
       <div class="product-image">
         <img [src]="product.image" [alt]="product.name" onerror="this.src='assets/images/placeholder-product.jpg'">
         <div *ngIf="!product.inStock" class="out-of-stock-overlay">

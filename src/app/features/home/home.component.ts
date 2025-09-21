@@ -1,7 +1,7 @@
 import { Component, OnInit, AfterViewInit, ElementRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { RouterModule } from '@angular/router';
-import { FiltersComponent } from '../../shared/filters/filters.component';
+import { RouterModule, ActivatedRoute } from '@angular/router';
+import { FiltersComponent, FilterCriteria } from '../../shared/filters/filters.component';
 import { ProductsComponent } from '../products/products.component';
 import { gsap } from 'gsap';
 
@@ -15,6 +15,7 @@ import { gsap } from 'gsap';
 export class HomeComponent implements OnInit, AfterViewInit {
 
   showProducts: boolean = false;
+  currentFilters: FilterCriteria = {};
 
   carrouselItems = [
     {
@@ -35,11 +36,19 @@ export class HomeComponent implements OnInit, AfterViewInit {
   currentCarrouselIndex = 0;
   carrouselInterval: any = null;
 
-  constructor(private elementRef: ElementRef) {}
+  constructor(private elementRef: ElementRef, private route: ActivatedRoute) {}
 
   ngOnInit() {
     // Inicializar estados para animaciones
     this.initializeAnimations();
+    
+    // Verificar si debe mostrar productos desde query params
+    this.route.queryParams.subscribe(params => {
+      if (params['showProducts'] === 'true') {
+        this.showProducts = true;
+        this.stopCarrouselRotation();
+      }
+    });
   }
 
   ngAfterViewInit() {
@@ -170,6 +179,10 @@ export class HomeComponent implements OnInit, AfterViewInit {
         ease: 'power2.out'
       }
     );
+  }
+
+  onFiltersChanged(filters: FilterCriteria) {
+    this.currentFilters = filters;
   }
 
   ngOnDestroy() {

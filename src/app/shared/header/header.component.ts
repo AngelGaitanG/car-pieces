@@ -1,4 +1,4 @@
-import { Component, OnInit, AfterViewInit } from '@angular/core';
+import { Component, OnInit, AfterViewInit, OnDestroy, HostListener, ElementRef } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { gsap } from 'gsap';
 
@@ -9,12 +9,84 @@ import { gsap } from 'gsap';
   templateUrl: './header.component.html',
   styleUrl: './header.component.scss'
 })
-export class HeaderComponent implements OnInit, AfterViewInit {
+export class HeaderComponent implements OnInit, AfterViewInit, OnDestroy {
   isUserMenuOpen = false;
+  isScrolled = false;
+
+  constructor(private elementRef: ElementRef) {}
 
   ngOnInit() {
     // Configurar estados iniciales para animaciones
     this.initializeAnimations();
+    
+    // Configurar scroll listener con múltiples enfoques
+    this.setupScrollListener();
+  }
+
+  ngOnDestroy() {
+    // Cleanup listeners
+    if (this.scrollHandler) {
+      window.removeEventListener('scroll', this.scrollHandler);
+      document.removeEventListener('scroll', this.scrollHandler);
+    }
+  }
+
+  private scrollHandler = () => {
+    this.handleScroll();
+  };
+
+  private setupScrollListener() {
+    // Múltiples enfoques para capturar el scroll
+    window.addEventListener('scroll', this.scrollHandler, { passive: true });
+    document.addEventListener('scroll', this.scrollHandler, { passive: true });
+    
+    // También usar requestAnimationFrame para monitorear continuamente
+    const checkScroll = () => {
+      this.handleScroll();
+      requestAnimationFrame(checkScroll);
+    };
+    requestAnimationFrame(checkScroll);
+  }
+
+  @HostListener('window:scroll', ['$event'])
+  onWindowScroll() {
+    console.log('HostListener scroll triggered');
+    this.handleScroll();
+  }
+
+  private handleScroll() {
+    const scrollTop = window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
+    const shouldBeScrolled = scrollTop > 50;
+    
+    // Solo log cuando cambia el estado
+    if (shouldBeScrolled !== this.isScrolled) {
+      console.log('Scroll state change - Position:', scrollTop, 'Should be scrolled:', shouldBeScrolled);
+      this.isScrolled = shouldBeScrolled;
+      this.updateHeaderStyle();
+    }
+  }
+
+  private updateHeaderStyle() {
+    const headerWrapper = document.querySelector('header') as HTMLElement;
+    
+    if (headerWrapper) {
+      if (this.isScrolled) {
+        headerWrapper.classList.add('scrolled');
+        // Forzar estilos directamente como backup
+        headerWrapper.style.backgroundColor = 'rgba(0, 0, 0, 0.8)';
+        headerWrapper.style.backdropFilter = 'blur(10px)';
+        (headerWrapper.style as any)['-webkit-backdrop-filter'] = 'blur(10px)';
+        headerWrapper.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.3)';
+      } else {
+        headerWrapper.classList.remove('scrolled');
+        // Remover estilos inline
+        headerWrapper.style.backgroundColor = 'transparent';
+        headerWrapper.style.backdropFilter = 'blur(0px)';
+        (headerWrapper.style as any)['-webkit-backdrop-filter'] = 'blur(0px)';
+        headerWrapper.style.boxShadow = 'none';
+      }
+      console.log('Header updated - scrolled:', this.isScrolled);
+    }
   }
 
   ngAfterViewInit() {
